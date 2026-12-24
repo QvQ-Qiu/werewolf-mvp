@@ -7,6 +7,7 @@ import { libraryOptionLabel } from '../lib/libraryLabels'
 import type { LibraryListItem } from '../types/libraries'
 import { Button } from '../components/ui/Button'
 import { Collapse } from '../components/ui/Collapse'
+import { FactionRosterPanel } from '../components/lobby/FactionRosterPanel'
 import { Input } from '../components/ui/Input'
 import { SelectField } from '../components/ui/SelectField'
 
@@ -171,6 +172,10 @@ export default function LobbyPage() {
               <ChevronDown className="h-4 w-4 -rotate-90 text-dim" aria-hidden />
             </Link>
           </div>
+        </section>
+
+        <section className="lobby-section lobby-divider pb-0">
+          <FactionRosterPanel />
         </section>
 
         <section className="lobby-section lobby-divider pb-0">
