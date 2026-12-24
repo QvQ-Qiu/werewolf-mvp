@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { X } from 'lucide-react'
+import { clearNickname } from '../../lib/nickname'
 import { Button } from '../ui/Button'
 import { Input } from '../ui/Input'
 
@@ -19,8 +20,7 @@ export function NicknameInput({ value, onChange, onKeyDown, error, disabled }: N
   const inputRef = useRef<HTMLInputElement>(null)
 
   function handleClear() {
-    onChange('')
-    inputRef.current?.focus()
+    clearNickname(inputRef.current, onChange)
   }
 
   return (
