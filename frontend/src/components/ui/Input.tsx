@@ -1,3 +1,4 @@
+import { forwardRef } from 'react'
 import { cn } from '../../lib/cn'
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -5,7 +6,10 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   error?: string
 }
 
-export function Input({ label, error, className, id, ...props }: InputProps) {
+export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
+  { label, error, className, id, ...props },
+  ref,
+) {
   const inputId = id ?? label?.replace(/\s/g, '-').toLowerCase()
   return (
     <div className="flex flex-col gap-1.5">
@@ -16,6 +20,7 @@ export function Input({ label, error, className, id, ...props }: InputProps) {
       )}
       <input
         id={inputId}
+        ref={ref}
         className={cn(
           'input-field focus-ring px-3 py-2 text-sm',
           error && 'border-[var(--border-active)]',
@@ -26,4 +31,4 @@ export function Input({ label, error, className, id, ...props }: InputProps) {
       {error && <p className="text-xs font-light text-soft">{error}</p>}
     </div>
   )
-}
+})

@@ -7,8 +7,8 @@ import { libraryOptionLabel } from '../lib/libraryLabels'
 import type { LibraryListItem } from '../types/libraries'
 import { Button } from '../components/ui/Button'
 import { Collapse } from '../components/ui/Collapse'
-import { Input } from '../components/ui/Input'
 import { SelectField } from '../components/ui/SelectField'
+import { NicknameInput } from '../components/lobby/NicknameInput'
 
 export default function LobbyPage() {
   const navigate = useNavigate()
@@ -98,14 +98,12 @@ export default function LobbyPage() {
           </p>
 
           <div className="space-y-4">
-            <Input
-              label="你的昵称"
-              placeholder="输入昵称"
+            <NicknameInput
               value={playerName}
-              onChange={(e) => setPlayerName(e.target.value)}
+              onChange={setPlayerName}
               onKeyDown={(e) => e.key === 'Enter' && !loading && handleCreate()}
               error={error ?? undefined}
-              autoComplete="nickname"
+              disabled={loading}
             />
 
             <div className="grid gap-4 sm:grid-cols-2">
