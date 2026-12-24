@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { BookOpen, Brain, ChevronDown, Sparkles } from 'lucide-react'
+import { BookOpen, Brain, ChevronDown, Dices, Sparkles } from 'lucide-react'
 import { checkHealth, createGame, listPersonalityLibraries, listStrategyLibraries } from '../api/client'
 import { loadLobbyLibraryPrefs, saveLobbyLibraryPrefs } from '../lib/lobbyPrefs'
+import { pickRandomNickname } from '../lib/randomNickname'
 import { libraryOptionLabel } from '../lib/libraryLabels'
 import type { LibraryListItem } from '../types/libraries'
 import { Button } from '../components/ui/Button'
@@ -73,6 +74,10 @@ export default function LobbyPage() {
     }
   }
 
+  function handleRandomNickname() {
+    setPlayerName(pickRandomNickname({ current: playerName }))
+  }
+
   const personalityOptions = personalityLibs.map((item) => ({
     value: item.id,
     label: libraryOptionLabel(item),
@@ -98,15 +103,29 @@ export default function LobbyPage() {
           </p>
 
           <div className="space-y-4">
-            <Input
-              label="你的昵称"
-              placeholder="输入昵称"
-              value={playerName}
-              onChange={(e) => setPlayerName(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && !loading && handleCreate()}
-              error={error ?? undefined}
-              autoComplete="nickname"
-            />
+            <div>
+              <Input
+                label="你的昵称"
+                placeholder="输入昵称"
+                value={playerName}
+                onChange={(e) => setPlayerName(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && !loading && handleCreate()}
+                error={error ?? undefined}
+                autoComplete="nickname"
+              />
+              <div className="mt-1.5 flex justify-end">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={handleRandomNickname}
+                  disabled={loading}
+                  aria-label="随机昵称"
+                >
+                  <Dices className="h-3.5 w-3.5" aria-hidden />
+                  随机昵称
+                </Button>
+              </div>
+            </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <SelectField
