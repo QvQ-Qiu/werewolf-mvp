@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { BookOpen, Brain, ChevronDown, Sparkles } from 'lucide-react'
+import { BookOpen, Brain, ChevronDown, Dices, Sparkles } from 'lucide-react'
 import { checkHealth, createGame, listPersonalityLibraries, listStrategyLibraries } from '../api/client'
 import { loadLobbyLibraryPrefs, saveLobbyLibraryPrefs } from '../lib/lobbyPrefs'
+import { pickRandomNickname } from '../lib/randomNickname'
 import { libraryOptionLabel } from '../lib/libraryLabels'
 import type { LibraryListItem } from '../types/libraries'
 import { Button } from '../components/ui/Button'
 import { Collapse } from '../components/ui/Collapse'
+import { FactionRosterPanel } from '../components/lobby/FactionRosterPanel'
 import { SelectField } from '../components/ui/SelectField'
 import { NicknameInput } from '../components/lobby/NicknameInput'
 
@@ -73,6 +75,10 @@ export default function LobbyPage() {
     }
   }
 
+  function handleRandomNickname() {
+    setPlayerName(pickRandomNickname({ current: playerName }))
+  }
+
   const personalityOptions = personalityLibs.map((item) => ({
     value: item.id,
     label: libraryOptionLabel(item),
@@ -98,13 +104,27 @@ export default function LobbyPage() {
           </p>
 
           <div className="space-y-4">
-            <NicknameInput
-              value={playerName}
-              onChange={setPlayerName}
-              onKeyDown={(e) => e.key === 'Enter' && !loading && handleCreate()}
-              error={error ?? undefined}
-              disabled={loading}
-            />
+            <div>
+              <NicknameInput
+                value={playerName}
+                onChange={setPlayerName}
+                onKeyDown={(e) => e.key === 'Enter' && !loading && handleCreate()}
+                error={error ?? undefined}
+                disabled={loading}
+              />
+              <div className="mt-1.5 flex justify-end">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={handleRandomNickname}
+                  disabled={loading}
+                  aria-label="随机昵称"
+                >
+                  <Dices className="h-3.5 w-3.5" aria-hidden />
+                  随机昵称
+                </Button>
+              </div>
+            </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <SelectField
@@ -169,6 +189,10 @@ export default function LobbyPage() {
               <ChevronDown className="h-4 w-4 -rotate-90 text-dim" aria-hidden />
             </Link>
           </div>
+        </section>
+
+        <section className="lobby-section lobby-divider pb-0">
+          <FactionRosterPanel />
         </section>
 
         <section className="lobby-section lobby-divider pb-0">
